@@ -1,34 +1,47 @@
-# Feature Selection vs PCA on Tabular Data
+# Machine Learning labs
 
-This repository contains a lab on effective data representations for tabular data, using the Breast Cancer dataset from scikit-learn.
+Two course labs on data representation and unsupervised learning, done as notebooks
+(scikit-learn, sentence-transformers). They can be opened in Google Colab or run locally.
 
-## Goal
-The objective of this lab is to compare different data representation strategies for a classification task:
-- Baseline model using original features
-- Feature selection methods (Mutual Information and RFE)
-- Dimensionality reduction using PCA
+| Notebook | Topic | Data |
+|----------|-------|------|
+| [`01_feature_selection_vs_pca.ipynb`](01_feature_selection_vs_pca.ipynb) | Feature selection vs PCA for a classification task | Breast Cancer (scikit-learn) |
+| [`02_transformer_topic_modeling.ipynb`](02_transformer_topic_modeling.ipynb) | Unsupervised topic modeling with transformer embeddings | 20 Newsgroups, 4 categories |
 
-## Methods
-- **Baseline**: Logistic Regression with standardized original features
-- **Feature Selection**:
-  - Filter method: Mutual Information
-  - Wrapper method: Recursive Feature Elimination (RFE)
-- **Dimensionality Reduction**:
-  - Principal Component Analysis (PCA)
+## Lab 1 – Feature selection vs PCA
 
-## Evaluation Protocol
-- Stratified k-fold cross-validation
-- Metrics: Accuracy, F1-score
-- Mean training time
+Compares data representations for a binary classification problem.
 
-## Key Findings
-- The baseline model already achieves strong performance.
-- Feature selection preserves interpretability with minimal performance loss.
-- PCA provides an excellent trade-off between dimensionality reduction and performance when using around 10 components.
+- **Baseline:** Logistic Regression on standardised original features
+- **Feature selection:** Mutual Information (filter) and Recursive Feature Elimination (wrapper)
+- **Dimensionality reduction:** PCA
+- **Protocol:** stratified k-fold cross-validation; accuracy, F1-score and mean training time
 
-## How to Run
-Open the notebook using Google Colab or run it locally using Python and scikit-learn.
+Findings: the baseline is already strong; feature selection keeps interpretability with little loss;
+PCA gives a good trade-off at around 10 components.
+
+## Lab 2 – Transformer-based topic modeling
+
+Discovers topics in unlabelled text.
+
+1. Encode documents with a pretrained sentence transformer (`all-MiniLM-L6-v2`)
+2. Reduce dimensionality with PCA (also used for 2D visualisation)
+3. Cluster with KMeans and DBSCAN, and compare them
+4. Label each cluster with TF-IDF keywords
+
+Findings: KMeans on PCA-reduced embeddings was the most stable and interpretable option;
+DBSCAN was sensitive to its hyperparameters but useful to identify noise. The extracted keywords matched the
+four themes of the subset (space, computer graphics, baseball, Middle East politics).
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+jupyter notebook
+```
+
+These labs were done as part of a course; the task statements come from the course material.
 
 ## Author
-Djamila Toure
 
+Djamila Touré
